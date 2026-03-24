@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Inbound Sales Script 2026</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    ul {
+      list-style-type: none;
+      padding-left: 20px;
+    }
+    li {
+      margin: 8px 0;
+      cursor: pointer;
+      position: relative;
+    }
+    .nested {
+      display: none;
+    }
+    .active {
+      display: block;
+    }
+
+    /* Titles */
+    .step {
+      color: blue;
+      font-weight: bold;
+    }
+
+    /* Green check */
+    .step.completed::after {
+      content: " ✔";
+      color: green;
+      font-weight: bold;
+      margin-left: 6px;
+    }
+
+    .caret::before {
+      content: "\25B6";
+      display: inline-block;
+      margin-right: 6px;
+      transition: transform 0.3s ease;
+      color: black;
+    }
+
+    .caret-down::before {
+      transform: rotate(90deg);
+    }
+
+    .reset-button {
+      margin-top: 20px;
+      padding: 10px 15px;
+      background-color: #f44336;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .reset-button:hover {
+      background-color: #d32f2f;
+    }
+  </style>
+</head>
+<body>
+
+<h2>ReSupply Phone Donation Script</h2>
+
+<ul id="flow-root">
+
+  <!-- OPTION 1 -->
+  <li>
+    <span class="caret step">1. Calling About an Existing Pickup</span>
+    <ul class="nested">
+      <li>Agent: “Thank you for calling, and for your willingness to donate, may I please have your first name?</li>
+      <li>Donor: I already have a pickup scheduled, and I need help.</li>
+      <li><span class="caret step">Agent Response</span>
+        <ul class="nested">
+          <li><span class="caret step">If donor requests ETA, changes, or COI</span>
+            <ul class="nested">
+              <li>"Sure, before I transfer you to our support team, let me locate your donation pickup. May I please have the phone number you used to schedule with us?"</li>
+            </ul>
+          </li>
+          <li><span class="caret step">If donor reports issue</span>
+            <ul class="nested">
+              <li>"I'm sorry you're experiencing an issue. I will go ahead and locate your donation. May I please have the phone number you used to schedule the pickup?"</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+
+  <!-- OPTION 2 -->
+  <li>
+    <span class="caret step">2. Calling to Schedule a Pickup</span>
+    <ul class="nested">
+
+      <li><span class="caret step">Greeting and Thank-you statement</span>
+        <ul class="nested">
+          <li>“Thank you for calling, and for your willingness to donate, may I please have your first name?</li>
+        <li>“_Donors Name_, I’d be happy to help you get your donation pick up scheduled here over the phone, but first how are you doing today.” (???)</li>
+        <li>“Now {_Donors Name_} is this the first time that you’ve scheduled a home donation pickup to be delivered to the {_Charity name_}”</li>
+
+        </ul>
+      </li>
+
+      <li><span class="caret step">Ask for address</span>
+        <ul class="nested">
+          <li>“_Charity name_” relies on donations like yours to power their mission, so thank you so much for your generosity. To check the truck availability., can I please have the address where you need your donations picked up from? </li>
+          <li>“Perfect! We have very good news, we do have coverage.</li>
+        </ul>
+      </li>
+
+      <li><span class="caret step">Confirm list of items</span>
+        <ul class="nested">
+<li>MAKE SURE YOU  ESTABLISH IF ITEMS ARE A ONE PERSON OR TWO PEOPLE LIFT OR IF WE NEED SPECIAL TOOLS TO PICK THEM UP Specialty Items: set expectations. Inform the donor that specialty items require specific handling and provide the estimated cost ($550 + based price and additional fees). If they agree to the pricing and still want to add the item, proceed to the next step.
+Just to confirm, I have these details: [List donor’s items]. Is that correct?"
+</li>
+        </ul>
+      </li>
+
+      <li><span class="caret step">Confirm item’s shape and pick up details</span>
+        <ul class="nested">
+          <li>“Confirm if disassembly is needed ”</li>
+          <li>“Confirm staircases / elevator”</li>
+          <li>“Confirm if there is damage on items (rips, tears, stains or smoking smell)”</li>
+        </ul>
+      </li>
+
+      <li><span class="caret step">Confirm Availability </span>
+        <ul class="nested">
+          <li>“We do have multiple home pickup times available, are mornings or afternoons better for you?”</li>
+          <li>“Okay so we have availability on (list 2-3 slots I.E. Tuesday afternoon, wednesday, or friday?) ”</li>
+          <li>“Now before we proceed any further to finalize your donation pickup, a few important notes: Due to rising trucking costs since the pandemic, the {insert charity name} can no longer fully cover the expense of home donation pickups. To keep pickups available, they’ve officially partnered with our veteran-run team at ReSupply to handle collections on their behalf.”</li>
+        </ul>
+      </li>
+
+      <li><span class="caret step">If there’s damage, Educate about recycling fees</span>
+        <ul class="nested">
+          <li>“I do want to mention that we can still pick up any items that are damaged. However, please note that {_Charity Name_} only accepts items in good condition, so any damaged items will be sent to a recycling center. There may be an additional fee for handling those items, which will be confirmed on-site.”</li>
+        </ul>
+      </li>
+
+      <li><span class="caret step">Confirm Contact Information</span>
+        <ul class="nested">
+          <li>“And just so our movers are able to contact you when they are on the way, what is the best phone number for you? ”</li>
+          <li>“Excellent thank you so much. And {_Charity Name_} does require an email address in order to send you your donation tax receipt following the completed donation pickup.”</li>
+          <li>**Remember to spell out the name and email address using the phonetic alphabet.</li>
+        </ul>
+      </li>
+
+      <li><span class="caret step">Educate about possible recycling fees when then previous answer was “No damages”</span>
+        <ul class="nested">
+          <li>“Before we proceed, I would like to share with you that the onsite team will identify any non-donatable items during the pickup. If they find any items that are not acceptable donations to {_Charity Name_}, they will offer you the option of taking the items to an ethical recycling facility for a small additional fee, which will be shared with you at that time. You can decide whether you want to keep those items or have our hauler remove them for you. ”</li>
+        </ul>
+      </li>
+
+      <li><span class="caret step">Give estimated cost and disclosure possible price adjustments</span>
+        <ul class="nested">
+          <li>“So we’re almost finished, the estimate I’m going to give you covers two licensed trained and fully insured movers, the hauling vehicle, fuel, any specialty tools and equipment needed to traverse staircases, and safely remove all of your donations from your home, as well as the donation delivery directly to {_Charity Name_}. 
+
+It would only cost {Insert booking fee} to reserve your pickup here over the phone, and the remaining cost estimate due on site would be ______________”
+
+Pause and hold breath/ objection handle. 
+</li>
+          <li>If a Sponsorship applies</li>
+
+</li>“Great news! Goodwill is covering part of the pickup cost today. The total estimated cost for the pick up is $80 (total sponsored cost). To secure your pickup, you’ll pay a $10 (booking fee) booking fee today. When our pickup partner arrives, you’ll pay an estimated $70 [amount based on your current donatable items]. Please note: if you add or remove items before the pickup, the charity’s contribution may adjust accordingly.”
+
+Pause and hold breath/ objection handle. 
+</li>
+        </ul>
+      </li>
+
+      <li><span class="caret step">Payment process</span>
+        <ul class="nested">
+          <li>“We use a secure payment process, and I’m going to stay on the phone with you to help you pay the {insert booking fee} and to complete the reservation. You should have just received a text message and an email with a link to enter your card details. Did you receive this link yet?”</li>
+        </ul>
+      </li>
+
+      <li><span class="caret step">RECAP (MUST)</span>
+        <ul class="nested">
+          <li>Date and Time</li>
+          <li>Booking fee and remaining balance</li>
+          <li>Notification text and email 30 min prior</li>
+          <li>Mention management link </li>
+          <li>Mention support # is included in email (give donor the number in case they ask for it)</li>
+          <li>Military veterans overseeing the pickup</li>
+
+          <li>Your donation pickup is officially reserved for Insert Date time! If you have just one more minute, I’d love to go over a few more helpful details to make sure you have the best possible experience. Can you stay on the phone for 1 more minute?</li>
+
+          <li>Pause.</li>
+
+          <li>You will receive an email shortly, that has helpful information, and a link to edit your donation pickup reservation if needed. That said, if you have a pen and a piece of paper, I’d like to give you the phone number for our white glove customer service. All of our customer service representatives are overseen by Military Veterans, and if you are not happy with anything you can always ask for a manager. The Phone number is XXX-XXX-XXXX, again thats XXXX-XXXX-XXXX please note this is a text only phone number.</li>
+        </ul>
+      </li>
+
+      <li><span class="caret step">Thank you statement</span>
+        <ul class="nested">
+          <li>Your time window is set in the PM between 12PM-5PM, you will be notified when the driver is on the way.</li>
+          <li>Is there anything else that I can help you with at this time?</li>
+          <li>I want to thank you one final time, for your generosity, and willingness to support {_Charity Name_}, have a wonderful rest of your day.</li>
+        </ul>
+      </li>
+
+
+
+    </ul>
+  </li>
+
+  <!-- OPTION 3 -->
+  <li>
+    <span class="caret step">3. UBER Pick ups</span>
+    <ul class="nested">
+
+      <li><span class="caret step">Greeting and thank-you statement</span>
+        <ul class="nested">
+          <li>"Thank you for calling, this is [Agent Name] from Resupply, [Charity Name] pick up partner, are you calling to schedule a donation pick up?"</li>
+        </ul>
+      </li>
+      <li><span class="caret step">Ask for address</span>
+        <ul class="nested">
+          <li>“To confirm coverage, can I have the pick-up address?”</li>
+        </ul>
+      </li>
+
+      <li><span class="caret step">Confirm Coverage</span>
+        <ul class="nested">
+          <li>“Perfect! We do have coverage in the area, let me explain to you how our service works”</li>
+<li>“That’s great we do have coverage, I’ll help you schedule a donation pickup. But first let me explain you how our priority pick up works”</li>
+        </ul>
+      </li>
+
+      <li><span class="caret step">Describe How the Service Works and Cost</span>
+        <ul class="nested">
+          <li>“Our service  is typically much more affordable and easy than hiring a private removal service, and you don’t have to move any of the items yourself and that comes with a possible pick up cost to cover labor and fuel. Please provide to me the list of items”</li>
+<li>“We are a veteran owned company who coordinate logistics for (mention charity if source) There might be a possible pick up cost based on your location and list of items, let me gather all your details and give you an estimated cost, if any, based on that.”</li>
+        </ul>
+      </li>
+
+      <li><span class="caret step">Confirm list of items</span>
+        <ul class="nested">
+          <li>“What items are you planning to donate?”</li>
+          <li>“What are the items you need picked up?”</li>
+          <li>Specialty Items: set expectations. Inform the donor that specialty items require specific handling and provide the estimated cost ($550 + based price and additional fees). If they agree to the pricing and still want to add the item, proceed to the next step.</li>
+        </ul>
+      </li>
+
+      <li><span class="caret step">Confirm availability (date and time)</span>
+        <ul class="nested">
+          <li>“How soon would you need the pick up? We can even pick them up today if you want”</li>
+          <li>“Great news, you are eligible for our new Uber Pickup Service, which is more affordable and time flexible. Please note that this service supports up to 5 bags/boxes of nor more than 20 pounds each. Do you have a specific date and time for the pick?”</li>
+          
+        </ul>
+      </li>
+
+      <li><span class="caret step">Charity Assignment and Order Review</span>
+        <ul class="nested">
+          <li>(Charity Assignment - Manual Leads)</li>
+          <li> “Great! I see here that the assigned charity where the items will be taken to will be (Mention charity name).”</li>
+          <li>If a Sponsorship applies
+
+“Great news! Goodwill is covering part of the pickup cost today. The total estimated cost for the pick up is $80 (total sponsored cost). To secure your pickup, you’ll pay a $10 (booking fee) booking fee today. When our pickup partner arrives, you’ll pay an estimated $70 [amount based on your current donatable items]. Please note: if you add or remove items before the pickup, the charity’s contribution may adjust accordingly.”
+</li>
+        </ul>
+      </li>
+
+      <li><span class="caret step">Give estimated cost</span>
+        <ul class="nested">
+          <li>*Paid Uber Pickups Scenario
+
+“The cost of your donation pickup is ($ ), payable today”  
+
+(Note: recycling fees do not apply to uber pickups)
+</li>
+          <li>*Free Uber Pickups Scenario
+
+“We have great news, you are eligible for a sponsored Uber Pickup, which means that the Charity will cover the cost of transportation of your donation”
+
+ (highlight the service benefits and use rebuttals if applicable)</li>
+           </ul>
+      </li>
+
+      <li><span class="caret step">Contact information and add special instructions if needed</span>
+        <ul class="nested">
+          <li>Get spelling donors full name, address, phone number, email address and ask if there are any special or additional instructions.</li>
+        </ul>
+      </li>
+
+      <li><span class="caret step">Disclaimer about cancellation</span>
+        <ul class="nested">
+          <li>"Note that if for some reason you decide to cancel, a full refund will be given you cancel before the date of the pick up and should be reflected in your account within 3-5 business days. Now, if you cancel on the day of the pick up and the driver is already on route, a $5 cancellation fee will be charged. There is no refund if the items are already picked up." </li>
+        </ul>
+      </li>
+
+
+      <li><span class="caret step">Payment process.</span>
+        <ul class="nested">
+          <li>“You can also pre-tip your driver if you’d like (provide pre-tip options $5, $10 or $15) We can take payment securely over the phone, or I can send you a payment link. Which option do you prefer?”</li>
+          <li>Phone  “Whenever you’re ready, I will stop the recording now.” </li>
+          <li>Link  “I’ll send the secure payment link to your phone and email now.”</li>
+        </ul>
+      </li>
+
+      <li><span class="caret step">Recap (Must)</span>
+        <ul class="nested">
+           <li>Date and Time</li>
+          <li>Booking fee and remaining balance</li>
+          <li>Notification text and email 30 min prior</li>
+          <li>Mention management link </li>
+          <li>Mention support # is included in email (give donor the number in case they ask for it)</li>
+          <li>“You’ll receive a confirmation email shortly that contains your donation link. Your donation link is where you can find valuable information about your pickup, reach out to our support team, make adjustments to your pickup, as well as request an ETA (Estimated Time of Arrival) update on the day of your pickup.Feel free to reach out by calling or simply using the website to make any changes.”</li>
+          <li>“What are the items you need picked up?”</li>
+        </ul>
+      </li>
+
+      <li><span class="caret step">Thank you statement</span>
+        <ul class="nested">
+          <li>“Perfect. Your pickup is scheduled for [date] at [address].”</li>
+          <li>“You’ll receive confirmation shortly. Thank you for considering donating your items to help those in need. Have a great day!”</li>
+        </ul>
+      </li>
+
+
+    </ul>
+  </li>
+
+</ul>
+
+<button class="reset-button" onclick="location.reload()">Reset Flow</button>
+
+<script>
+  const steps = document.querySelectorAll(".step");
+
+  steps.forEach(step => {
+    step.addEventListener("click", function () {
+      const nested = step.parentElement.querySelector(".nested");
+      if (nested) {
+        nested.classList.toggle("active");
+        step.classList.toggle("caret-down");
+      }
+
+      // Mark step as completed
+      step.classList.add("completed");
+    });
+  });
+</script>
+  <!-- Jose Moises Urizar Lepe -->
+</body>
+</html>
